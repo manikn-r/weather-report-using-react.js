@@ -4,9 +4,11 @@ import axios from "axios";
 function Weather() {
     const [cityValue, setCityValue] = useState("chennai");
     const [weatherDataObj, setWeatherData] = useState({});
-useEffect( ()=>{
-getReport();
-},[])
+    useEffect(() => {
+        getReport();
+
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
     const [icon, setIconCode] = useState("");
     let getBackgroundColor = (weatherCondition) => {
         switch (weatherCondition) {
@@ -58,26 +60,26 @@ iconCode && <img src={`https://openweathermap.org/img/wn/${icon}@4x.png`}></img>
                     <button onClick={getReport}>Get Report</button>
                 </header>
                 <div className="result-dom">
-                    <h1 className="cityName">{icon ? weatherDataObj.name: ""}</h1>
-                    <h3 className="status">{icon ? weatherDataObj.weather[0].main:""}</h3>
+                    <h1 className="cityName">{icon ? weatherDataObj.name : ""}</h1>
+                    <h3 className="status">{icon ? weatherDataObj.weather[0].main : ""}</h3>
                 </div>
                 <div className="result-dom-temp">
                     <h1>{icon ? Math.round(weatherDataObj.main.temp) : ""}°C</h1>
-                    {icon && <span><img src={`https://openweathermap.org/img/wn/${icon}@4x.png`}></img></span>}
+                    {icon && <span><img src={`https://openweathermap.org/img/wn/${icon}@4x.png`} alt="weatherImg"></img></span>}
                 </div>
                 <div className="footer">
-                <div className="params">
-                    <p>Humidity</p>
-                    <p><b>{icon ?weatherDataObj.main.humidity:""}%</b></p>
-                </div>
-                <div className="params">
-                    <p>wind</p>
-                    <p><b>{icon ? weatherDataObj.wind.speed:""}km/h</b></p>
-                </div>
-                <div className="params">
-                    <p>High</p>
-                    <p><b>{icon ? Math.round(weatherDataObj.main.temp_max):""}°C</b></p>
-                </div>
+                    <div className="params">
+                        <p>Humidity</p>
+                        <p><b>{icon ? weatherDataObj.main.humidity : ""}%</b></p>
+                    </div>
+                    <div className="params">
+                        <p>wind</p>
+                        <p><b>{icon ? weatherDataObj.wind.speed : ""}km/h</b></p>
+                    </div>
+                    <div className="params">
+                        <p>High</p>
+                        <p><b>{icon ? Math.round(weatherDataObj.main.temp_max) : ""}°C</b></p>
+                    </div>
                 </div>
             </div>
         </>
